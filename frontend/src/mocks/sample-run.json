@@ -1,0 +1,176 @@
+{
+  "id": "run_demo0001",
+  "sample_name": "Ganga @ Varanasi — demo",
+  "status": "completed",
+  "created_at": "2026-11-25T10:00:00Z",
+  "error": null,
+  "stats": {
+    "total_reads": 1000,
+    "unique_sequences": 184,
+    "otus": 7,
+    "assigned_otus": 6,
+    "engine": "python",
+    "identity": 0.97,
+    "duration_ms": 842
+  },
+  "otus": [
+    {
+      "id": "OTU_1",
+      "centroid": "ACTATTCGGAGCCTGAGCAGGAATAGTAGGCACAGCCCTAAGCCTACTTATCCGAGCAGAACTAGGCCAACCCGGAGCCCTACTCGGAGACGAC",
+      "abundance": 420,
+      "relative_abundance": 0.42,
+      "size": 61,
+      "hit": {
+        "taxon": "Tor putitora",
+        "common_name": "Golden Mahseer",
+        "group": "fish",
+        "lineage": ["Animalia", "Chordata", "Actinopterygii", "Cypriniformes", "Cyprinidae", "Tor", "Tor putitora"],
+        "identity": 0.991,
+        "reference_id": "MOCK000001",
+        "region": "Himalayan rivers / Ganga basin",
+        "endemic": false,
+        "wpa_schedule": "I",
+        "iucn": "EN",
+        "bioindicator": "none"
+      }
+    },
+    {
+      "id": "OTU_2",
+      "centroid": "ACAAAGCATGGCACTGAAGATGCCAAGATGGGTCTACCCCCATATACAACACAAGGTTTGGTCCCAGCCTTCCTATTAATTCTTAATAGAATTAC",
+      "abundance": 260,
+      "relative_abundance": 0.26,
+      "size": 40,
+      "hit": {
+        "taxon": "Platanista gangetica",
+        "common_name": "Ganges River Dolphin",
+        "group": "mammal",
+        "lineage": ["Animalia", "Chordata", "Mammalia", "Artiodactyla", "Platanistidae", "Platanista", "Platanista gangetica"],
+        "identity": 0.984,
+        "reference_id": "MOCK000002",
+        "region": "Ganga–Brahmaputra basin",
+        "endemic": true,
+        "wpa_schedule": "I",
+        "iucn": "EN",
+        "bioindicator": "none"
+      }
+    },
+    {
+      "id": "OTU_3",
+      "centroid": "AGCTCCAATAGCGTATATTAAAGTTGTTGCAGTTAAAAAGCTCGTAGTTGGATTTCTGCTGAGGACGACCGGTCCGCCCTCTGGGTGAGTATC",
+      "abundance": 150,
+      "relative_abundance": 0.15,
+      "size": 33,
+      "hit": {
+        "taxon": "Microcystis aeruginosa",
+        "common_name": null,
+        "group": "cyanobacteria",
+        "lineage": ["Bacteria", "Cyanobacteriota", "Cyanophyceae", "Chroococcales", "Microcystaceae", "Microcystis", "Microcystis aeruginosa"],
+        "identity": 0.976,
+        "reference_id": "MOCK000003",
+        "region": null,
+        "endemic": false,
+        "wpa_schedule": "none",
+        "iucn": "NE",
+        "bioindicator": "eutrophic"
+      }
+    },
+    {
+      "id": "OTU_4",
+      "centroid": "CCTTTAGGAACTTCATTAAGTATTTTAATTCGAGCTGAATTAGGACATCCAGGAGCTCTAATTGGAGATGATCAAATTTATAACGTAATT",
+      "abundance": 90,
+      "relative_abundance": 0.09,
+      "size": 22,
+      "hit": {
+        "taxon": "Gavialis gangeticus",
+        "common_name": "Gharial",
+        "group": "reptile",
+        "lineage": ["Animalia", "Chordata", "Reptilia", "Crocodylia", "Gavialidae", "Gavialis", "Gavialis gangeticus"],
+        "identity": 0.972,
+        "reference_id": "MOCK000004",
+        "region": "Chambal / Ganga basin",
+        "endemic": true,
+        "wpa_schedule": "I",
+        "iucn": "CR",
+        "bioindicator": "none"
+      }
+    },
+    {
+      "id": "OTU_5",
+      "centroid": "GATGAACGCTGGCGGCGTGCCTAATACATGCAAGTCGAACGAGAAGCTTGCTTCTTTGCTGACGAGTGGCGGACGGGTGAGTAATGCCTAGG",
+      "abundance": 50,
+      "relative_abundance": 0.05,
+      "size": 14,
+      "hit": {
+        "taxon": "Cyclotella meneghiniana",
+        "common_name": null,
+        "group": "diatom",
+        "lineage": ["Chromista", "Bacillariophyta", "Mediophyceae", "Stephanodiscales", "Stephanodiscaceae", "Cyclotella", "Cyclotella meneghiniana"],
+        "identity": 0.958,
+        "reference_id": "MOCK000005",
+        "region": null,
+        "endemic": false,
+        "wpa_schedule": "none",
+        "iucn": "NE",
+        "bioindicator": "eutrophic"
+      }
+    },
+    {
+      "id": "OTU_6",
+      "centroid": "TTCGGTGCCTGAGCCGGAATAGTCGGAACCGCCTTAAGCCTCCTAATTCGAGCTGAACTAAGCCAACCCGGCTCTCTTCTAGGAGACGACCA",
+      "abundance": 20,
+      "relative_abundance": 0.02,
+      "size": 9,
+      "hit": {
+        "taxon": "Crocodylus porosus",
+        "common_name": "Saltwater Crocodile",
+        "group": "reptile",
+        "lineage": ["Animalia", "Chordata", "Reptilia", "Crocodylia", "Crocodylidae", "Crocodylus", "Crocodylus porosus"],
+        "identity": 0.944,
+        "reference_id": "MOCK000006",
+        "region": "Sundarbans / Bhitarkanika",
+        "endemic": false,
+        "wpa_schedule": "I",
+        "iucn": "LC",
+        "bioindicator": "none"
+      }
+    },
+    {
+      "id": "OTU_7",
+      "centroid": "TGGGCTCATTAGCAGGAATCCTATTTGCCCTGCTGAATCAATCCGGCTCCTCTGCGGGATCCTTGCTCGACTAATGACCCAGTAAACTCT",
+      "abundance": 10,
+      "relative_abundance": 0.01,
+      "size": 5,
+      "hit": {
+        "taxon": null,
+        "common_name": null,
+        "group": null,
+        "lineage": [],
+        "identity": 0.812,
+        "reference_id": null,
+        "region": null,
+        "endemic": false,
+        "wpa_schedule": "none",
+        "iucn": "NE",
+        "bioindicator": "none"
+      }
+    }
+  ],
+  "diversity": {
+    "observed": 7,
+    "shannon": 1.49,
+    "simpson": 0.7224,
+    "chao1": 7.0,
+    "pielou": 0.7657
+  },
+  "report": {
+    "summary": "Demo sample (mock data). 7 OTUs from 1,000 reads; 6 assigned to IndoTaxa-DB. Four WPA Schedule I taxa detected, including the endemic Ganges River Dolphin and Gharial. Moderate diversity (H' = 1.49) dominated by Golden Mahseer.",
+    "protected_species": ["Tor putitora", "Platanista gangetica", "Gavialis gangeticus", "Crocodylus porosus"],
+    "threatened_species": ["Gavialis gangeticus", "Tor putitora", "Platanista gangetica"],
+    "water_quality": "Eutrophic indicators present (Microcystis aeruginosa, Cyclotella meneghiniana; 20% of reads). Nutrient loading likely.",
+    "alerts": [
+      "Critically Endangered taxon detected: Gavialis gangeticus (Gharial)",
+      "Toxic cyanobacteria bloom indicator: Microcystis aeruginosa at 15% relative abundance"
+    ],
+    "generated_by": "template"
+  }
+}
