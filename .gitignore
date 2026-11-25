@@ -5,3 +5,6 @@ brag-output/_deps/
 brag-output/composition/.hyperframes/
 brag-output/brag.mp4
 brag-output/brag.jpg
+
+.vercel
+.env*

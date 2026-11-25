@@ -4,7 +4,7 @@
 
 Smart India Hackathon, problem statement **SIH25042**: *Identifying Taxonomy and Assessing Biodiversity from eDNA Datasets* (Ministry of Earth Sciences / CMLRE, Software category).
 
-**Live app:** LIVE_URL · **API docs (Swagger):** LIVE_URL/api/docs · **Demo video:** `artifacts/launch_demo.mp4`
+**Live app:** https://indobio-taxonomy.vercel.app · **API docs (Swagger):** https://indobio-taxonomy.vercel.app/api/docs · **Demo video:** [`artifacts/launch_demo.mp4`](artifacts/launch_demo.mp4)
 
 ![IndoBio dashboard: MiFish demo run](docs/screenshot.png)
 
