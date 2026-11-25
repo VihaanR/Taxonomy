@@ -1,0 +1,41 @@
+<template>
+  <style>
+@font-face { font-family: "Noto Sans HF"; src: url("assets/fonts/NotoSans.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; background: #f4f6f8; color: #150202; font-family: "Noto Sans HF", sans-serif; overflow: hidden; }
+.panel { background: #ffffff; border: 1px solid rgba(0,0,0,0.07); border-radius: 18px; box-shadow: 0 2px 4px rgba(16,24,40,0.05), 0 18px 40px -16px rgba(16,24,40,0.18); }
+.muted { color: #4b4545; }
+.accent { color: #1757ac; }
+.mono { font-family: "Source Code Pro", monospace; }
+.tnum { font-variant-numeric: tabular-nums; }
+.badge { display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 6px 14px; font-size: 28px; font-weight: 700; white-space: nowrap; }
+.sch1 { background: #5b21b6; color: #fff; box-shadow: 0 0 0 4px #ddd6fe; }
+.iucn-CR { background: #b91c1c; color: #fff; }
+.iucn-EN { background: #c2410c; color: #fff; }
+.iucn-VU { background: #fcd34d; color: #451a03; }
+.iucn-LC { background: #d1fae5; color: #064e3b; }
+.chip { display: inline-flex; border-radius: 999px; padding: 10px 24px; font-size: 30px; font-weight: 600; background: #ffffff; border: 2px solid #cbd5e1; }
+
+#gap-wrap { position: absolute; left: 240px; top: 300px; width: 1440px; }
+#gap-a, #gap-b { font-size: 64px; font-weight: 650; line-height: 1.25; letter-spacing: -0.5px; }
+#gap-b { margin-top: 48px; }
+#gap-chips { margin-top: 56px; display: flex; gap: 20px; }
+.gw { color: #b8bcc4; }
+</style>
+  <div id="root" data-composition-id="gap" data-width="1920" data-height="1080">
+    <div id="gap-wrap">
+      <div id="gap-a"><span class="gw ga">Global</span> <span class="gw ga">DNA</span> <span class="gw ga">databases</span> <span class="gw ga">are</span> <span class="gw ga">skewed</span> <span class="gw ga">toward</span> <span class="gw ga">non-Indian</span> <span class="gw ga">species.</span></div>
+      <div id="gap-b"><span class="gw gb">And</span> <span class="gw gb">a</span> <span class="gw gb">Latin</span> <span class="gw gb">name</span> <span class="gw gb">says</span> <span class="gw gb">nothing</span> <span class="gw gb">about</span> <span class="gw gb accent-to">the</span> <span class="gw gb accent-to">law.</span></div>
+      <div id="gap-chips"><span class="chip" id="gap-c1">WPA 1972 / 2022</span><span class="chip" id="gap-c2">IUCN Red List</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#gap-a .ga", { color: "#b8bcc4" }, { color: "#150202", duration: 0.12, stagger: 0.08, ease: "none" }, 0.3);
+    tl.fromTo("#gap-b .gb", { color: "#b8bcc4" }, { color: "#150202", duration: 0.12, stagger: 0.08, ease: "none" }, 2.7);
+    tl.to("#gap-b .accent-to", { color: "#1757ac", duration: 0.2, ease: "power2.out" }, 3.6);
+    tl.fromTo("#gap-c1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 3.9);
+    tl.fromTo("#gap-c2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 4.05);
+    tl.to("#gap-wrap", { opacity: 0, x: -60, filter: "blur(6px)", duration: 0.3, ease: "power3.in" }, 6.15);
+    window.__timelines["gap"] = tl;
+  </script>
+</template>

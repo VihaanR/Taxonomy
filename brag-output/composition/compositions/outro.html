@@ -1,0 +1,39 @@
+<template>
+  <style>
+@font-face { font-family: "Noto Sans HF"; src: url("assets/fonts/NotoSans.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; background: #f4f6f8; color: #150202; font-family: "Noto Sans HF", sans-serif; overflow: hidden; }
+.panel { background: #ffffff; border: 1px solid rgba(0,0,0,0.07); border-radius: 18px; box-shadow: 0 2px 4px rgba(16,24,40,0.05), 0 18px 40px -16px rgba(16,24,40,0.18); }
+.muted { color: #4b4545; }
+.accent { color: #1757ac; }
+.mono { font-family: "Source Code Pro", monospace; }
+.tnum { font-variant-numeric: tabular-nums; }
+.badge { display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 6px 14px; font-size: 28px; font-weight: 700; white-space: nowrap; }
+.sch1 { background: #5b21b6; color: #fff; box-shadow: 0 0 0 4px #ddd6fe; }
+.iucn-CR { background: #b91c1c; color: #fff; }
+.iucn-EN { background: #c2410c; color: #fff; }
+.iucn-VU { background: #fcd34d; color: #451a03; }
+.iucn-LC { background: #d1fae5; color: #064e3b; }
+.chip { display: inline-flex; border-radius: 999px; padding: 10px 24px; font-size: 30px; font-weight: 600; background: #ffffff; border: 2px solid #cbd5e1; }
+
+#ou-line { position: absolute; left: 0; right: 0; top: 460px; text-align: center; font-size: 84px; font-weight: 700; letter-spacing: -1px; }
+#ou-name { position: absolute; left: 0; right: 0; top: 380px; text-align: center; font-size: 112px; font-weight: 800; letter-spacing: -2px; }
+#ou-sub { position: absolute; left: 0; right: 0; top: 530px; text-align: center; font-size: 40px; font-weight: 600; }
+#ou-foot { position: absolute; left: 200px; right: 200px; top: 850px; text-align: center; font-size: 28px; line-height: 1.5; }
+</style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div id="ou-line" data-layout-allow-overlap>Every claim earned.</div>
+    <div id="ou-name" data-layout-allow-overlap>IndoBio Taxonomy Engine</div>
+    <div id="ou-sub" class="accent">SIH25042 · MoES / CMLRE</div>
+    <div id="ou-foot" class="muted">Prototype, not an official Government of India service.<br>Music: Sascha Ende (CC BY 4.0)</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ou-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.1);
+    tl.to("#ou-line", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 1.75);
+    // beat-locked: 57.01s (local 2.01)
+    tl.fromTo("#ou-name", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.01);
+    tl.fromTo("#ou-sub", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.25);
+    tl.fromTo("#ou-foot", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.1);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

@@ -1,1 +1,44 @@
-scientific_name,common_name,group,lineage,marker,wpa_schedule,iucn,endemic_region,bioindicator
+scientific_name,common_name,group,lineage,markers,wpa_schedule,iucn,endemic_region,bioindicator
+Platanista gangetica,Ganges River Dolphin,mammal,Animalia|Chordata|Mammalia|Artiodactyla|Platanistidae|Platanista|Platanista gangetica,12S;COI,I,EN,Ganga–Brahmaputra basin,none
+Orcaella brevirostris,Irrawaddy Dolphin,mammal,Animalia|Chordata|Mammalia|Artiodactyla|Delphinidae|Orcaella|Orcaella brevirostris,12S;COI,I,EN,,none
+Neophocaena phocaenoides,Indo-Pacific Finless Porpoise,mammal,Animalia|Chordata|Mammalia|Artiodactyla|Phocoenidae|Neophocaena|Neophocaena phocaenoides,12S;COI,I,VU,,none
+Sousa plumbea,Indian Ocean Humpback Dolphin,mammal,Animalia|Chordata|Mammalia|Artiodactyla|Delphinidae|Sousa|Sousa plumbea,12S;COI,I,EN,,none
+Dugong dugon,Dugong,mammal,Animalia|Chordata|Mammalia|Sirenia|Dugongidae|Dugong|Dugong dugon,12S;COI,I,VU,,none
+Gavialis gangeticus,Gharial,reptile,Animalia|Chordata|Reptilia|Crocodylia|Gavialidae|Gavialis|Gavialis gangeticus,12S;COI,I,CR,Chambal / Ganga basin,none
+Crocodylus porosus,Saltwater Crocodile,reptile,Animalia|Chordata|Reptilia|Crocodylia|Crocodylidae|Crocodylus|Crocodylus porosus,12S;COI,I,LC,,none
+Crocodylus palustris,Mugger Crocodile,reptile,Animalia|Chordata|Reptilia|Crocodylia|Crocodylidae|Crocodylus|Crocodylus palustris,12S;COI,I,VU,,none
+Batagur kachuga,Red-crowned Roofed Turtle,reptile,Animalia|Chordata|Reptilia|Testudines|Geoemydidae|Batagur|Batagur kachuga,12S;COI,I,CR,Ganga basin,none
+Nilssonia gangetica,Indian Softshell Turtle,reptile,Animalia|Chordata|Reptilia|Testudines|Trionychidae|Nilssonia|Nilssonia gangetica,12S;COI,I,NE,Ganga–Indus–Mahanadi basins,none
+Chitra indica,Narrow-headed Softshell Turtle,reptile,Animalia|Chordata|Reptilia|Testudines|Trionychidae|Chitra|Chitra indica,12S;COI,none,EN,Ganga basin,none
+Lepidochelys olivacea,Olive Ridley Sea Turtle,reptile,Animalia|Chordata|Reptilia|Testudines|Cheloniidae|Lepidochelys|Lepidochelys olivacea,12S;COI,I,VU,,none
+Chelonia mydas,Green Sea Turtle,reptile,Animalia|Chordata|Reptilia|Testudines|Cheloniidae|Chelonia|Chelonia mydas,12S;COI,I,NE,,none
+Tor putitora,Golden Mahseer,fish,Animalia|Chordata|Actinopterygii|Cypriniformes|Cyprinidae|Tor|Tor putitora,12S;COI,none,EN,,none
+Tor khudree,Deccan Mahseer,fish,Animalia|Chordata|Actinopterygii|Cypriniformes|Cyprinidae|Tor|Tor khudree,12S;COI,none,EN,Western Ghats / Deccan,none
+Sahyadria denisonii,Denison Barb,fish,Animalia|Chordata|Actinopterygii|Cypriniformes|Cyprinidae|Sahyadria|Sahyadria denisonii,12S;COI,none,EN,Western Ghats,none
+Labeo rohita,Rohu,fish,Animalia|Chordata|Actinopterygii|Cypriniformes|Cyprinidae|Labeo|Labeo rohita,12S;COI,none,LC,,none
+Catla catla,Catla,fish,Animalia|Chordata|Actinopterygii|Cypriniformes|Cyprinidae|Catla|Catla catla,12S;COI,none,LC,,none
+Tenualosa ilisha,Hilsa,fish,Animalia|Chordata|Actinopterygii|Clupeiformes|Clupeidae|Tenualosa|Tenualosa ilisha,12S;COI,none,LC,,none
+Wallago attu,Wallago Catfish,fish,Animalia|Chordata|Actinopterygii|Siluriformes|Siluridae|Wallago|Wallago attu,12S;COI,none,VU,,none
+Bagarius yarrelli,Goonch Catfish,fish,Animalia|Chordata|Actinopterygii|Siluriformes|Sisoridae|Bagarius|Bagarius yarrelli,12S;COI,none,NE,,none
+Anguilla bengalensis,Indian Mottled Eel,fish,Animalia|Chordata|Actinopterygii|Anguilliformes|Anguillidae|Anguilla|Anguilla bengalensis,12S;COI,none,NT,,none
+Channa striata,Striped Snakehead,fish,Animalia|Chordata|Actinopterygii|Anabantiformes|Channidae|Channa|Channa striata,12S;COI,none,LC,,none
+Hippocampus kuda,Spotted Seahorse,fish,Animalia|Chordata|Actinopterygii|Syngnathiformes|Syngnathidae|Hippocampus|Hippocampus kuda,12S;COI,I,VU,,none
+Epinephelus lanceolatus,Giant Grouper,fish,Animalia|Chordata|Actinopterygii|Perciformes|Serranidae|Epinephelus|Epinephelus lanceolatus,12S;COI,I,NE,,none
+Rhincodon typus,Whale Shark,fish,Animalia|Chordata|Chondrichthyes|Orectolobiformes|Rhincodontidae|Rhincodon|Rhincodon typus,12S;COI,I,EN,,none
+Pristis pristis,Largetooth Sawfish,fish,Animalia|Chordata|Chondrichthyes|Rhinopristiformes|Pristidae|Pristis|Pristis pristis,12S;COI,I,CR,,none
+Glyphis gangeticus,Ganges Shark,fish,Animalia|Chordata|Chondrichthyes|Carcharhiniformes|Carcharhinidae|Glyphis|Glyphis gangeticus,12S;COI,I,CR,Hooghly / Ganga estuary,none
+Nasikabatrachus sahyadrensis,Purple Frog,amphibian,Animalia|Chordata|Amphibia|Anura|Nasikabatrachidae|Nasikabatrachus|Nasikabatrachus sahyadrensis,12S;COI,none,EN,Western Ghats,none
+Euphlyctis cyanophlyctis,Skittering Frog,amphibian,Animalia|Chordata|Amphibia|Anura|Dicroglossidae|Euphlyctis|Euphlyctis cyanophlyctis,12S;COI,none,LC,,none
+Holothuria scabra,Sandfish Sea Cucumber,invertebrate,Animalia|Echinodermata|Holothuroidea|Holothuriida|Holothuriidae|Holothuria|Holothuria scabra,COI,I,EN,,none
+Tachypleus gigas,Coastal Horseshoe Crab,invertebrate,Animalia|Arthropoda|Merostomata|Xiphosura|Limulidae|Tachypleus|Tachypleus gigas,COI,none,DD,,none
+Penaeus monodon,Giant Tiger Prawn,invertebrate,Animalia|Arthropoda|Malacostraca|Decapoda|Penaeidae|Penaeus|Penaeus monodon,COI,none,NE,,none
+Perna viridis,Asian Green Mussel,invertebrate,Animalia|Mollusca|Bivalvia|Mytilida|Mytilidae|Perna|Perna viridis,COI,none,NE,,none
+Cyclotella meneghiniana,,diatom,Chromista|Bacillariophyta|Mediophyceae|Stephanodiscales|Stephanodiscaceae|Cyclotella|Cyclotella meneghiniana,rbcL,none,NE,,eutrophic
+Nitzschia palea,,diatom,Chromista|Bacillariophyta|Bacillariophyceae|Bacillariales|Bacillariaceae|Nitzschia|Nitzschia palea,rbcL,none,NE,,eutrophic
+Aulacoseira granulata,,diatom,Chromista|Bacillariophyta|Coscinodiscophyceae|Aulacoseirales|Aulacoseiraceae|Aulacoseira|Aulacoseira granulata,rbcL,none,NE,,eutrophic
+Achnanthidium minutissimum,,diatom,Chromista|Bacillariophyta|Bacillariophyceae|Achnanthales|Achnanthidiaceae|Achnanthidium|Achnanthidium minutissimum,rbcL,none,NE,,clean_water
+Meridion circulare,,diatom,Chromista|Bacillariophyta|Fragilariophyceae|Fragilariales|Fragilariaceae|Meridion|Meridion circulare,rbcL,none,NE,,clean_water
+Microcystis aeruginosa,,cyanobacteria,Bacteria|Cyanobacteriota|Cyanophyceae|Chroococcales|Microcystaceae|Microcystis|Microcystis aeruginosa,16S,none,NE,,eutrophic
+Raphidiopsis raciborskii,,cyanobacteria,Bacteria|Cyanobacteriota|Cyanophyceae|Nostocales|Aphanizomenonaceae|Raphidiopsis|Raphidiopsis raciborskii,16S,none,NE,,eutrophic
+Dolichospermum flos-aquae,,cyanobacteria,Bacteria|Cyanobacteriota|Cyanophyceae|Nostocales|Aphanizomenonaceae|Dolichospermum|Dolichospermum flos-aquae,16S,none,NE,,eutrophic
+Planktothrix agardhii,,cyanobacteria,Bacteria|Cyanobacteriota|Cyanophyceae|Oscillatoriales|Microcoleaceae|Planktothrix|Planktothrix agardhii,16S,none,NE,,eutrophic

@@ -1,0 +1,52 @@
+<template>
+  <style>
+@font-face { font-family: "Noto Sans HF"; src: url("assets/fonts/NotoSans.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; background: #f4f6f8; color: #150202; font-family: "Noto Sans HF", sans-serif; overflow: hidden; }
+.panel { background: #ffffff; border: 1px solid rgba(0,0,0,0.07); border-radius: 18px; box-shadow: 0 2px 4px rgba(16,24,40,0.05), 0 18px 40px -16px rgba(16,24,40,0.18); }
+.muted { color: #4b4545; }
+.accent { color: #1757ac; }
+.mono { font-family: "Source Code Pro", monospace; }
+.tnum { font-variant-numeric: tabular-nums; }
+.badge { display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 6px 14px; font-size: 28px; font-weight: 700; white-space: nowrap; }
+.sch1 { background: #5b21b6; color: #fff; box-shadow: 0 0 0 4px #ddd6fe; }
+.iucn-CR { background: #b91c1c; color: #fff; }
+.iucn-EN { background: #c2410c; color: #fff; }
+.iucn-VU { background: #fcd34d; color: #451a03; }
+.iucn-LC { background: #d1fae5; color: #064e3b; }
+.chip { display: inline-flex; border-radius: 999px; padding: 10px 24px; font-size: 30px; font-weight: 600; background: #ffffff; border: 2px solid #cbd5e1; }
+
+#cu-panel { position: absolute; left: 200px; top: 170px; width: 1520px; height: 740px; padding: 60px 72px; box-sizing: border-box; }
+#cu-title { font-size: 48px; font-weight: 700; }
+#cu-sub { font-size: 28px; margin-top: 10px; }
+#cu-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 70px; }
+.cu-num { font-size: 104px; font-weight: 700; letter-spacing: -2px; }
+.cu-lab { font-size: 28px; margin-top: 4px; }
+#cu-total { position: absolute; left: 72px; right: 72px; bottom: 70px; padding-top: 36px; border-top: 2px solid #e3e8ee; font-size: 52px; font-weight: 600; }
+</style>
+  <div id="root" data-composition-id="cleanup" data-width="1920" data-height="1080">
+    <div id="cu-panel" class="panel">
+      <div id="cu-title">Clean-up</div>
+      <div id="cu-sub" class="muted">Pairs merged · primers trimmed · quality-filtered</div>
+      <div id="cu-stats">
+        <div id="cu-s1"><div class="cu-num tnum" id="cu-n1">0</div><div class="cu-lab muted">merged</div></div>
+        <div id="cu-s2"><div class="cu-num tnum" id="cu-n2">0</div><div class="cu-lab muted">did not merge</div></div>
+        <div id="cu-s3"><div class="cu-num tnum" id="cu-n3">0</div><div class="cu-lab muted">too short or ambiguous, discarded</div></div>
+      </div>
+      <div id="cu-total"><span class="accent tnum">1,865</span> of 2,002 pairs passed <span class="muted">(93%)</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cu-panel", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.1);
+    const fmt = (v) => Math.round(v).toLocaleString("en-IN");
+    [["#cu-n1", 1902, 0.7, 1.4], ["#cu-n2", 100, 1.5, 0.9], ["#cu-n3", 37, 2.2, 0.8]].forEach(([sel, end, at, dur]) => {
+      const box = { v: 0 };
+      tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, at);
+      tl.fromTo(box, { v: 0 }, { v: end, duration: dur, ease: "power2.out", onUpdate: () => { document.querySelector(sel).textContent = fmt(box.v); } }, at);
+    });
+    // beat-locked: 26.74s (local 4.74)
+    tl.fromTo("#cu-total", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 4.74);
+    tl.to("#cu-panel", { opacity: 0, x: -80, filter: "blur(6px)", duration: 0.3, ease: "power3.in" }, 7.65);
+    window.__timelines["cleanup"] = tl;
+  </script>
+</template>

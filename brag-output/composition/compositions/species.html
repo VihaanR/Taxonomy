@@ -1,0 +1,109 @@
+<template>
+  <style>
+@font-face { font-family: "Noto Sans HF"; src: url("assets/fonts/NotoSans.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; background: #f4f6f8; color: #150202; font-family: "Noto Sans HF", sans-serif; overflow: hidden; }
+.panel { background: #ffffff; border: 1px solid rgba(0,0,0,0.07); border-radius: 18px; box-shadow: 0 2px 4px rgba(16,24,40,0.05), 0 18px 40px -16px rgba(16,24,40,0.18); }
+.muted { color: #4b4545; }
+.accent { color: #1757ac; }
+.mono { font-family: "Source Code Pro", monospace; }
+.tnum { font-variant-numeric: tabular-nums; }
+.badge { display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 6px 14px; font-size: 28px; font-weight: 700; white-space: nowrap; }
+.sch1 { background: #5b21b6; color: #fff; box-shadow: 0 0 0 4px #ddd6fe; }
+.iucn-CR { background: #b91c1c; color: #fff; }
+.iucn-EN { background: #c2410c; color: #fff; }
+.iucn-VU { background: #fcd34d; color: #451a03; }
+.iucn-LC { background: #d1fae5; color: #064e3b; }
+.chip { display: inline-flex; border-radius: 999px; padding: 10px 24px; font-size: 30px; font-weight: 600; background: #ffffff; border: 2px solid #cbd5e1; }
+
+#sp-panel { position: absolute; left: 160px; top: 96px; width: 1600px; height: 888px; padding: 36px 56px; box-sizing: border-box; }
+#sp-head, .sp-row { display: grid; grid-template-columns: 1fr 160px 180px 170px 120px; align-items: center; column-gap: 24px; }
+#sp-head { font-size: 28px; font-weight: 700; color: #4b4545; padding-bottom: 16px; border-bottom: 2px solid #e3e8ee; }
+.sp-row { height: 92px; border-bottom: 1px solid #eef1f4; font-size: 32px; }
+.sp-prot { background: rgba(91,33,182,0.06); }
+.sp-name i { font-weight: 600; }
+.sp-common { font-size: 28px; margin-left: 18px; }
+.sp-reads, .sp-id { text-align: right; }
+#sp-headline { position: absolute; left: 0; right: 0; top: 400px; text-align: center; font-size: 108px; font-weight: 800; letter-spacing: -2px; }
+#sp-headline .hl { color: #5b21b6; }
+</style>
+  <div id="root" data-composition-id="species" data-width="1920" data-height="1080">
+    <div id="sp-panel" class="panel" data-layout-allow-overlap>
+      <div id="sp-head"><div>Taxon (12 OTUs, 8 shown)</div><div style="text-align:right">Reads</div><div style="text-align:right">Identity</div><div>WPA</div><div>IUCN</div></div>
+        <div class="sp-row" id="sp-r1">
+          <div class="sp-name"><i>Labeo rohita</i><span class="muted sp-common">Rohu</span></div>
+          <div class="tnum sp-reads">693</div>
+          <div class="tnum sp-id">100.0%</div>
+          <div><span class="muted">—</span></div>
+          <div><span class="badge iucn-LC">LC</span></div>
+        </div>
+        <div class="sp-row" id="sp-r2">
+          <div class="sp-name"><i>Tor putitora</i><span class="muted sp-common">Golden Mahseer</span></div>
+          <div class="tnum sp-reads">412</div>
+          <div class="tnum sp-id">100.0%</div>
+          <div><span class="muted">—</span></div>
+          <div><span class="badge iucn-EN">EN</span></div>
+        </div>
+        <div class="sp-row" id="sp-r3">
+          <div class="sp-name"><i>Catla catla</i><span class="muted sp-common">Catla</span></div>
+          <div class="tnum sp-reads">250</div>
+          <div class="tnum sp-id">100.0%</div>
+          <div><span class="muted">—</span></div>
+          <div><span class="badge iucn-LC">LC</span></div>
+        </div>
+        <div class="sp-row sp-prot" id="sp-r4">
+          <div class="sp-name"><i>Platanista gangetica</i><span class="muted sp-common">Ganges River Dolphin</span></div>
+          <div class="tnum sp-reads">153</div>
+          <div class="tnum sp-id">100.0%</div>
+          <div><span class="badge sch1">Sch. I</span></div>
+          <div><span class="badge iucn-EN">EN</span></div>
+        </div>
+        <div class="sp-row" id="sp-r5">
+          <div class="sp-name"><i>Tenualosa ilisha</i><span class="muted sp-common">Hilsa</span></div>
+          <div class="tnum sp-reads">87</div>
+          <div class="tnum sp-id">100.0%</div>
+          <div><span class="muted">—</span></div>
+          <div><span class="badge iucn-LC">LC</span></div>
+        </div>
+        <div class="sp-row" id="sp-r6">
+          <div class="sp-name"><i>Wallago attu</i><span class="muted sp-common">Wallago Catfish</span></div>
+          <div class="tnum sp-reads">49</div>
+          <div class="tnum sp-id">100.0%</div>
+          <div><span class="muted">—</span></div>
+          <div><span class="badge iucn-VU">VU</span></div>
+        </div>
+        <div class="sp-row sp-prot" id="sp-r7">
+          <div class="sp-name"><i>Glyphis gangeticus</i><span class="muted sp-common">Ganges Shark</span></div>
+          <div class="tnum sp-reads">4</div>
+          <div class="tnum sp-id">100.0%</div>
+          <div><span class="badge sch1">Sch. I</span></div>
+          <div><span class="badge iucn-CR">CR</span></div>
+        </div>
+        <div class="sp-row sp-prot" id="sp-r8">
+          <div class="sp-name"><i>Orcaella brevirostris</i><span class="muted sp-common">Irrawaddy Dolphin</span></div>
+          <div class="tnum sp-reads">3</div>
+          <div class="tnum sp-id">100.0%</div>
+          <div><span class="badge sch1">Sch. I</span></div>
+          <div><span class="badge iucn-EN">EN</span></div>
+        </div>
+    </div>
+    <div id="sp-headline" data-layout-allow-overlap>12 species. <span class="hl">3 under Schedule I.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sp-panel", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+    // natural timing (readability over beat-grid): rows 0.95 s apart from 30.5s
+    tl.fromTo("#sp-r1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 0.5);
+    tl.fromTo("#sp-r2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 1.45);
+    tl.fromTo("#sp-r3", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 2.4);
+    tl.fromTo("#sp-r4", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 3.35);
+    tl.fromTo("#sp-r5", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 4.3);
+    tl.fromTo("#sp-r6", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 5.25);
+    tl.fromTo("#sp-r7", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 6.2);
+    tl.fromTo("#sp-r8", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 7.15);
+    // beat-locked: 38.74s (local 8.74)
+    tl.to("#sp-panel", { opacity: 0.12, filter: "blur(6px)", duration: 0.35, ease: "power2.inOut" }, 8.55);
+    tl.fromTo("#sp-headline", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 8.74);
+    tl.to("#sp-headline", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 10.78);
+    window.__timelines["species"] = tl;
+  </script>
+</template>

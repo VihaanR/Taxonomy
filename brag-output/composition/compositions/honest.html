@@ -1,0 +1,73 @@
+<template>
+  <style>
+@font-face { font-family: "Noto Sans HF"; src: url("assets/fonts/NotoSans.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; background: #f4f6f8; color: #150202; font-family: "Noto Sans HF", sans-serif; overflow: hidden; }
+.panel { background: #ffffff; border: 1px solid rgba(0,0,0,0.07); border-radius: 18px; box-shadow: 0 2px 4px rgba(16,24,40,0.05), 0 18px 40px -16px rgba(16,24,40,0.18); }
+.muted { color: #4b4545; }
+.accent { color: #1757ac; }
+.mono { font-family: "Source Code Pro", monospace; }
+.tnum { font-variant-numeric: tabular-nums; }
+.badge { display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 6px 14px; font-size: 28px; font-weight: 700; white-space: nowrap; }
+.sch1 { background: #5b21b6; color: #fff; box-shadow: 0 0 0 4px #ddd6fe; }
+.iucn-CR { background: #b91c1c; color: #fff; }
+.iucn-EN { background: #c2410c; color: #fff; }
+.iucn-VU { background: #fcd34d; color: #451a03; }
+.iucn-LC { background: #d1fae5; color: #064e3b; }
+.chip { display: inline-flex; border-radius: 999px; padding: 10px 24px; font-size: 30px; font-weight: 600; background: #ffffff; border: 2px solid #cbd5e1; }
+
+#ho-title { position: absolute; left: 200px; top: 110px; font-size: 64px; font-weight: 750; letter-spacing: -1px; }
+.ho-card { position: absolute; top: 250px; width: 730px; height: 680px; padding: 48px 52px; box-sizing: border-box; }
+#ho-left { left: 200px; }
+#ho-right { left: 990px; }
+.ho-kicker { font-size: 28px; font-weight: 600; color: #4b4545; }
+#ho-pct { font-size: 96px; font-weight: 750; margin-top: 10px; }
+#ho-name { font-size: 60px; margin-top: 28px; }
+#ho-rank { font-size: 30px; margin-top: 8px; }
+#ho-flag { margin-top: 30px; display: inline-flex; border-radius: 10px; padding: 10px 18px; font-size: 28px; font-weight: 700; background: #fef3c7; color: #78350f; }
+#ho-note { position: absolute; left: 52px; right: 52px; bottom: 48px; font-size: 32px; font-weight: 600; }
+#ho-count { font-size: 44px; font-weight: 700; line-height: 1.2; }
+#ho-list { margin-top: 26px; }
+.ho-item { font-size: 30px; padding: 10px 0; border-bottom: 1px solid #eef1f4; }
+#ho-tag { position: absolute; left: 52px; right: 52px; bottom: 48px; font-size: 32px; font-weight: 600; }
+</style>
+  <div id="root" data-composition-id="honest" data-width="1920" data-height="1080">
+    <div id="ho-title">It never overclaims.</div>
+    <div id="ho-left" class="ho-card panel">
+      <div class="ho-kicker">A near match to a protected species</div>
+      <div id="ho-pct" class="tnum">96% match</div>
+      <div id="ho-name"><i>Platanista</i> sp.</div>
+      <div id="ho-rank" class="muted">genus-level match</div>
+      <div id="ho-flag">protected relative: confirm</div>
+      <div id="ho-note">Below 97%, no WPA or IUCN tag.</div>
+    </div>
+    <div id="ho-right" class="ho-card panel">
+      <div id="ho-count">18 reference species cannot be detected with the MiFish region</div>
+      <div id="ho-list">
+          <div class="ho-item" id="ho-u1"><i>Gavialis gangeticus</i> <span class="muted">· Gharial</span></div>
+          <div class="ho-item" id="ho-u2"><i>Crocodylus palustris</i> <span class="muted">· Mugger</span></div>
+          <div class="ho-item" id="ho-u3"><i>Nilssonia gangetica</i> <span class="muted">· Indian Softshell Turtle</span></div>
+          <div class="ho-item" id="ho-u4"><i>Cyclotella meneghiniana</i> <span class="muted">· diatom</span></div>
+          <div class="ho-item" id="ho-u5"><i>Microcystis aeruginosa</i> <span class="muted">· cyanobacteria</span></div>
+      </div>
+      <div id="ho-tag" class="accent">Listed, not hidden.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ho-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.25);
+    tl.fromTo("#ho-left", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.8);
+    tl.fromTo("#ho-pct", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.3);
+    tl.fromTo(["#ho-name", "#ho-rank"], { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out", stagger: 0.1 }, 2.0);
+    tl.fromTo("#ho-flag", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, 2.8);
+    tl.fromTo("#ho-note", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.4);
+    tl.fromTo("#ho-right", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 4.9);
+    tl.fromTo("#ho-u1", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 5.70);
+    tl.fromTo("#ho-u2", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 5.86);
+    tl.fromTo("#ho-u3", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 6.02);
+    tl.fromTo("#ho-u4", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 6.18);
+    tl.fromTo("#ho-u5", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 6.34);
+    tl.fromTo("#ho-tag", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 7.2);
+    tl.to(["#ho-title", "#ho-left", "#ho-right"], { opacity: 0, filter: "blur(6px)", duration: 0.25, ease: "power3.in" }, 9.7);
+    window.__timelines["honest"] = tl;
+  </script>
+</template>

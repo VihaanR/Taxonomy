@@ -1,0 +1,63 @@
+<template>
+  <style>
+@font-face { font-family: "Noto Sans HF"; src: url("assets/fonts/NotoSans.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; background: #f4f6f8; color: #150202; font-family: "Noto Sans HF", sans-serif; overflow: hidden; }
+.panel { background: #ffffff; border: 1px solid rgba(0,0,0,0.07); border-radius: 18px; box-shadow: 0 2px 4px rgba(16,24,40,0.05), 0 18px 40px -16px rgba(16,24,40,0.18); }
+.muted { color: #4b4545; }
+.accent { color: #1757ac; }
+.mono { font-family: "Source Code Pro", monospace; }
+.tnum { font-variant-numeric: tabular-nums; }
+.badge { display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 6px 14px; font-size: 28px; font-weight: 700; white-space: nowrap; }
+.sch1 { background: #5b21b6; color: #fff; box-shadow: 0 0 0 4px #ddd6fe; }
+.iucn-CR { background: #b91c1c; color: #fff; }
+.iucn-EN { background: #c2410c; color: #fff; }
+.iucn-VU { background: #fcd34d; color: #451a03; }
+.iucn-LC { background: #d1fae5; color: #064e3b; }
+.chip { display: inline-flex; border-radius: 999px; padding: 10px 24px; font-size: 30px; font-weight: 600; background: #ffffff; border: 2px solid #cbd5e1; }
+
+#reads-bg { position: absolute; left: 120px; top: 60px; font-family: "Source Code Pro", monospace; font-size: 28px; line-height: 56px; letter-spacing: 6px; color: rgba(23,87,172,0.17); }
+#reads-l1 { position: absolute; left: 0; right: 0; top: 400px; text-align: center; font-size: 92px; font-weight: 700; letter-spacing: -1px; }
+#reads-cap { position: absolute; left: 0; right: 0; top: 530px; text-align: center; font-size: 32px; }
+#reads-l2 { position: absolute; left: 0; right: 0; top: 440px; text-align: center; font-size: 92px; font-weight: 700; letter-spacing: -1px; }
+#reads-l2 .w { display: inline-block; }
+</style>
+  <div id="root" data-composition-id="reads" data-width="1920" data-height="1080">
+    <div id="reads-bg" data-layout-ignore data-layout-allow-overflow><div class="read-line">GCTAAAGACAATTACATAACATACACGTCAGCACGAAACTTGTTGGCCCAGTGTGAATCGCTTAAGGGTTAAGTAAGTGTGATG</div>
+<div class="read-line">CATACGCCTTTACTTGCTGTGTCCACCCCATCGGACTGGCATTTTTATTACACTCAGAAACAGAACTCGGGTAATTTTGACAGG</div>
+<div class="read-line">TCACGCAGAGGCGCGCCCTCCTGAAGTGCGTGGACACTCGCTATGAATCTCTGATTTACCCACTCTGCCAAACTCCAGCGCGGT</div>
+<div class="read-line">CAGTTCCATCACCCTAAGTAACCGAATAATGCGTTCGCTCTATTGACTACGACGCGCTCATTCCCTTGTCGGAGAGTTATGGAA</div>
+<div class="read-line">CAAGGACGCTGTCTGAGACTAGAAGACAGATAGTGCACACGACCGGCGTCGGAGAAACTCTATTTGCCGCCTGACAAGTCAATG</div>
+<div class="read-line">CGATCCGTAGGGGCAGCGCAGTATGCCAAGACTATAGGCACTGTCGCATCACAAACGATTAACTGATAAATGAGCCCTTTATGA</div>
+<div class="read-line">CACGGGCATATGACTGGTTTACGATAGTATGTCCAACGGCGAGCTTTACATTTGCTGTGAGAGGTACAGGGATTAGTGAGAAGC</div>
+<div class="read-line">CGTGCGTATCAATTCGTACCTTGGGGGTCGTTACCACTCTGTTCCCACGAGCGGCATTTCTGGATGGCCAGCTTTTGACATTTA</div>
+<div class="read-line">ATTTCACCCATAAACCAGCGTAAAGCTGCAAGTGGCTCCATGAACTTAGCTGCTAGTGTCAGACTCGCCTCGGATCCTTACTAC</div>
+<div class="read-line">ACTAACTTGAACGCCTAGTGGTCAAAGAGTACTGGTAATCGTCGGTATCTATATAAGCAGGGGAGGGGAAACATTTGTTCTCAG</div>
+<div class="read-line">CCGGTGACTCCTAATGCTAAGACATTTCCCTTCAGGGGGGGCTCCCCCGCGATGCCATAAATCTGAGCAACCAGCTGAAGCAGG</div>
+<div class="read-line">CACGACAGTGCGACATTATATCACTGTGGTAGGTTAGCTTCATCTAATGTCCAACTAGCCGGCCAATTCGCATGATACCTCTCC</div>
+<div class="read-line">ATCTGACCCAAGATTGTGCTTGTTCAATTCTTCTTAACGTGATAACAGAATCAAACCTGCCAGGCGGTCGTCGCGGACCTCGGT</div>
+<div class="read-line">CGAAGTAGTGGTGCGGATCCAGGGGAACCGTTGACTCAAAAGGAGCTGCCGTCCACCTAACGTGAAGTTCCAAAATCCCAAACC</div>
+<div class="read-line">TCTCGAGATATTTATCCAGCAAGGAGTGGCAACGCCCGCTGCTTTAATCGCTACCAAAACGCAAACAAAAGCATACCCAAAAGT</div>
+<div class="read-line">ACACGGGTGAGGGAGGTGATATAGTACAGCTACGAAGTATCTGGCGCCTCAATAGGATTATAGCGGTCTCTCAGGCTGCTTGCC</div>
+<div class="read-line">GTCCGGCCCGGCCGCGACACTCCGGTGCAAGCTTAATTCGTACGTACTTCCCATTGGATCTCGTTTATCGATTAAGCCCGATCT</div>
+<div class="read-line">AGGTTCCTAGAGGTTAAATTGGACGTCTTCCCACTCCGTTGCTGCGTGTCTAGGCGGTTTAGCGTAAGCGAACAGGACCCTGCC</div>
+<div class="read-line">TCAGCTCATAAGTCCTTATTCTCTCACGTTGTGTTACGAAAGATTCACTCGAGGTCGTGTGAGGGTTGGGCTAGCGGCAATTAT</div>
+<div class="read-line">GAAACTATCACATCACATAAGCGGGCTAGATATAATTTAATCTTAATCCATAAAACACTAGCTCAGCAGTTGAAAAAATGGCTA</div>
+<div class="read-line">GGTTCCAGCTTTTGGGGAGACGTCTTTCTGAGGGTCAGCCGTGATTCCGATTCGATTAGACTGGTCCCCACGGGTCCATGAGTA</div>
+<div class="read-line">CGAGGAAACTCGGTATCGAGCCTAAAAGTTATAAGGCATCTCGCCCAGGAAAGTAACGACGTATGGGTAGTTCTCCATCACCAG</div>
+<div class="read-line">CTATAATGGCTAGCGCACTCTCGTTCCAGGGCGTAGTTACACTGAGCGTGCCATGTCAGCATGCTAGCGTATCGCCCCCCAATG</div>
+<div class="read-line">CCCCGCAATAGGGTAATTCGCCGACGAGTAAGCGTAGATTACACACCCAGGAAACGATCTAGACAGATTGAAATCCCCTTCATT</div></div>
+    <div id="reads-l1" data-layout-allow-overlap>A Ganga river sample.</div>
+    <div id="reads-cap" class="muted">synthetic demo run</div>
+    <div id="reads-l2" data-layout-allow-overlap><span class="w">2,002</span> <span class="w">DNA</span> <span class="w">reads.</span> <span class="w accent">Who</span> <span class="w accent">lives</span> <span class="w accent">here?</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#reads-bg", { y: 0 }, { y: -170, duration: 6, ease: "none" }, 0);
+    tl.fromTo("#reads-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.35);
+    tl.fromTo("#reads-cap", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.6);
+    tl.to(["#reads-l1", "#reads-cap"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 2.75);
+    tl.fromTo("#reads-l2 .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.09, ease: "power4.out" }, 3.0);
+    tl.to("#reads-l2", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 5.75);
+    window.__timelines["reads"] = tl;
+  </script>
+</template>

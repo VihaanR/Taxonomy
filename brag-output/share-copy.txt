@@ -1,0 +1,2 @@
+Introducing IndoBio Taxonomy Engine: 2,002 DNA reads from a (synthetic) Ganga sample become 12 species, 3 of them WPA Schedule I, plus an honest list of what the assay can't see.
+Built for Smart India Hackathon SIH25042 (MoES / CMLRE) with FastAPI, React and an exact pure-Python eDNA pipeline.

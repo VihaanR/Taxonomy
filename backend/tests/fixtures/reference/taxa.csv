@@ -1,0 +1,6 @@
+scientific_name,common_name,group,lineage,marker,wpa_schedule,iucn,endemic_region,bioindicator
+Platanista gangetica,Ganges river dolphin,mammal,Animalia|Chordata|Mammalia|Cetartiodactyla|Platanistidae|Platanista gangetica,12S,I,EN,River Ganga,none
+Tor putitora,Golden mahseer,fish,Animalia|Chordata|Actinopterygii|Cypriniformes|Cyprinidae|Tor putitora,COI,II,VU,Western Ghats,none
+Gavialis gangeticus,Gharial,reptile,Animalia|Chordata|Reptilia|Crocodilia|Gavialidae|Gavialis gangeticus,COI,I,CR,River Ganga,none
+Nitzschia palea,,diatom,Chromista|Bacillariophyta|Bacillariophyceae|Naviculales|Bacillariaceae|Nitzschia palea,rbcL,none,LC,,clean_water
+Microcystis aeruginosa,,cyanobacteria,Bacteria|Cyanobacteria|Cyanophyceae|Chroococcales|Microcystaceae|Microcystis aeruginosa,16S,none,LC,,eutrophic
