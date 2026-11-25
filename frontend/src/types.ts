@@ -23,6 +23,7 @@ export interface TaxonHit {
   wpa_schedule: WPASchedule;
   iucn: IUCNStatus;
   bioindicator: Bioindicator;
+  status_verified?: boolean;
 }
 
 export interface OTU {

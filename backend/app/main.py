@@ -88,7 +88,7 @@ async def create_run(
     file: UploadFile = File(...),
     file_r2: UploadFile | None = File(None),
     identity: float = Form(0.97, ge=0.80, le=1.0),
-    species_identity: float = Form(0.97, ge=0.95, le=1.0),
+    species_identity: float | None = Form(None, ge=0.95, le=1.0),
     marker: str | None = Form(None),
     min_abundance: int = Form(1, ge=1),
     sample_name: str | None = Form(None, max_length=120),

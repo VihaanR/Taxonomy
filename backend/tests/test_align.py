@@ -52,9 +52,21 @@ def test_query_identity_assigns_fragment_of_longer_reference():
         ]
     )
     read = _mutate(rng, target[200:500], 3)
-    identity, best = query_identity(read, db)
+    identity, best, _ = query_identity(read, db)
     assert best is not None and best.reference_id == "TARGET1"
     assert identity >= 0.98
 
-    identity, _ = query_identity(_rand_seq(rng, 300), db)
+    identity, _, _ = query_identity(_rand_seq(rng, 300), db)
     assert identity < 0.85
+
+
+def test_identity_properties():
+    rng = random.Random(123)
+    seqs = [_rand_seq(rng, rng.randrange(20, 61)) for _ in range(50)]
+    for a, b in zip(seqs, seqs[1:]):
+        assert levenshtein(a, b) == levenshtein(b, a)
+        assert 0.0 <= 1 - levenshtein(a, b) / max(len(a), len(b)) <= 1.0
+
+    ref = _rand_seq(rng, 300)
+    read = ref[100:200]
+    assert semiglobal_distance(read, ref, diag=100, band=20) == 0

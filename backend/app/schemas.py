@@ -58,8 +58,12 @@ class RunRequest(BaseModel):
         pattern=r"^(MiFish|12S|COI|16S|rbcL|cytb)$",
         description="Region the primers amplify: 'MiFish' = the MiFish-U 12S amplicon; only references for it are used. None = all",
     )
-    species_identity: float = Field(
-        0.97, ge=0.95, le=1.0, description="Minimum reference identity to name a species (and attach WPA/IUCN tags)"
+    species_identity: float | None = Field(
+        None,
+        ge=0.95,
+        le=1.0,
+        description="Minimum reference identity to name a species (and attach WPA/IUCN tags). "
+        "None = per-marker default (MiFish 0.985, COI 0.97)",
     )
     min_abundance: int = Field(1, ge=1, description="Drop dereplicated sequences below this read count")
     sample_name: str | None = Field(None, max_length=120)
@@ -92,6 +96,7 @@ class TaxonHit(BaseModel):
     wpa_schedule: WPASchedule = WPASchedule.NONE
     iucn: IUCNStatus = IUCNStatus.NE
     bioindicator: Bioindicator = Bioindicator.NONE
+    status_verified: bool = Field(True, description="False when the WPA/IUCN values for this taxon are not yet expert-verified")
 
 
 class OTU(BaseModel):
@@ -109,7 +114,7 @@ class DiversityMetrics(BaseModel):
     simpson: float = Field(..., description="Simpson 1 - D = 1 - sum p_i^2")
     chao1: float | None = Field(
         None,
-        description="S_obs + F1^2 / (2 F2); bias-corrected F1(F1-1)/2 when F2 = 0. "
+        description="bias-corrected S_obs + F1(F1-1) / (2(F2+1)). "
         "None when min_abundance > 1 removed the singletons Chao1 needs",
     )
     pielou: float | None = Field(None, description="J' = H' / ln S; None when S <= 1")
@@ -187,6 +192,7 @@ class ReferenceTaxon(BaseModel):
     endemic_region: str | None = None
     bioindicator: Bioindicator = Bioindicator.NONE
     reference_ids: list[str] = Field(default_factory=list)
+    status_verified: bool = Field(True, description="False when the WPA/IUCN values are not yet expert-verified")
 
 
 class Health(BaseModel):

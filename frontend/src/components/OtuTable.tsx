@@ -103,8 +103,14 @@ export default function OtuTable({ otus }: { otus: OTU[] }) {
                   <div className="text-xs text-slate-500">{(o.relative_abundance * 100).toFixed(1)}%</div>
                 </td>
                 <td className="px-3 py-2 text-right tnum">{(o.hit.identity * 100).toFixed(1)}%</td>
-                <td className="px-3 py-2"><WpaBadge schedule={o.hit.wpa_schedule} /></td>
-                <td className="px-3 py-2">{o.hit.taxon ? <IucnBadge status={o.hit.iucn} /> : <span className="text-xs text-slate-500">—</span>}</td>
+                <td className="px-3 py-2">
+                  <WpaBadge schedule={o.hit.wpa_schedule} />
+                  {o.hit.status_verified === false && <span className="ml-1 text-xs text-slate-600">unverified</span>}
+                </td>
+                <td className="px-3 py-2">
+                  {o.hit.taxon ? <IucnBadge status={o.hit.iucn} /> : <span className="text-xs text-slate-500">—</span>}
+                  {o.hit.taxon && o.hit.status_verified === false && <span className="ml-1 text-xs text-slate-600">unverified</span>}
+                </td>
                 <td className="px-3 py-2 text-xs">{o.hit.endemic && o.hit.region ? o.hit.region : <span className="text-slate-500">—</span>}</td>
                 <td className="px-3 py-2"><BioindicatorBadge value={o.hit.bioindicator} /></td>
               </tr>

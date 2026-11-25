@@ -19,12 +19,12 @@ def test_hand_computed_metrics():
     assert observed_richness(abundances) == 4
     assert shannon(abundances) == pytest.approx(expected_shannon)
     assert simpson(abundances) == pytest.approx(56 / 81)
-    assert chao1(abundances) == pytest.approx(4.25)  # 4 + 1^2 / (2 * 2)
+    assert chao1(abundances) == pytest.approx(4.0)  # 4 + 1*0 / (2 * 3)
     assert pielou(abundances, expected_shannon) == pytest.approx(expected_shannon / math.log(4))
 
 
 def test_chao1_bias_corrected_when_no_doubletons():
-    # S=3, F1=2, F2=0 -> 3 + F1(F1-1)/2 = 4.0
+    # S=3, F1=2, F2=0 -> 3 + 2*1/(2*1) = 4.0
     assert chao1([3, 1, 1]) == pytest.approx(4.0)
 
 
@@ -41,3 +41,8 @@ def test_empty_input():
     assert simpson([]) == 0.0
     assert chao1([]) == 0.0
     assert pielou([], 0.0) is None
+
+
+def test_chao1_bias_corrected_with_doubletons():
+    # S=4, F1=3, F2=1 -> 4 + 3*2/(2*2) = 5.5
+    assert chao1([1, 1, 1, 2]) == pytest.approx(5.5)

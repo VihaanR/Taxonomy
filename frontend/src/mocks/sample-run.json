@@ -53,6 +53,7 @@
         "wpa_schedule": "I",
         "iucn": "EN",
         "bioindicator": "none",
+        "status_verified": false,
         "rank": "species",
         "closest_species": "Tor putitora",
         "closest_protected": true

@@ -39,7 +39,7 @@ export default function UploadForm({ busy, onSubmit, onDemo }: Props) {
   const [file, setFile] = useState<File | null>(null);
   const [fileR2, setFileR2] = useState<File | null>(null);
   const [identity, setIdentity] = useState(0.97);
-  const [speciesIdentity, setSpeciesIdentity] = useState(0.97);
+  const [speciesIdentity, setSpeciesIdentity] = useState(0.985);
   const [minAbundance, setMinAbundance] = useState(2);
   const [sampleName, setSampleName] = useState("");
   const [primerKey, setPrimerKey] = useState<PrimerKey>("mifish");
@@ -95,6 +95,8 @@ export default function UploadForm({ busy, onSubmit, onDemo }: Props) {
     setFwd(PRIMER_SETS[key].fwd);
     setRev(PRIMER_SETS[key].rev);
     if (PRIMER_SETS[key].marker) setMarker(PRIMER_SETS[key].marker);
+    if (key === "mifish") setSpeciesIdentity(0.985);
+    else if (key === "coi") setSpeciesIdentity(0.97);
   }
 
   function submit(e: FormEvent) {

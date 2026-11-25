@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 from app.schemas import Bioindicator, IUCNStatus, WPASchedule
-from sequences import DISTANT, NITZSCHIA, PLATANISTA, PLATANISTA_1MM
-from pipeline.reference import annotate_centroid, load_reference
+from sequences import DISTANT, NITZSCHIA, PLATANISTA, PLATANISTA_1MM, TOR
+from pipeline.reference import ReferenceDB, ReferenceSequence, annotate_centroid, load_reference
 
 
 def test_exact_match_attaches_pass2_metadata(fixture_data_dir):
@@ -112,3 +112,62 @@ def test_undetectable_lists_taxa_without_reference_for_marker(fixture_data_dir):
     assert "Platanista gangetica" not in missing_12s
     assert "Tor putitora" in missing_12s
     assert db.undetectable(None) == []
+
+
+def _db_with(*refs: tuple[str, str, str, str]) -> ReferenceDB:
+    return ReferenceDB(sequences=[ReferenceSequence(rid, name, marker, seq) for rid, name, marker, seq in refs])
+
+
+def test_mifish_default_species_cutoff_is_stricter():
+    db = _db_with(("M1", "Platanista gangetica", "MiFish", PLATANISTA))  # PLATANISTA_1MM = 97.5% identity
+    assert annotate_centroid(PLATANISTA_1MM, db, marker="MiFish").rank == "genus"
+    assert annotate_centroid(PLATANISTA_1MM, db, marker="MiFish", species_identity=0.97).rank == "species"
+
+
+def test_tie_between_species_is_named_at_genus_not_species():
+    db = _db_with(
+        ("T1", "Tor putitora", "COI", TOR),
+        ("T2", "Tor tor", "COI", TOR),  # identical sequence, different species
+    )
+    hit = annotate_centroid(TOR, db, marker="COI")
+    assert hit.identity == 1.0
+    assert hit.rank == "genus" and hit.taxon == "Tor"
+    assert hit.wpa_schedule is WPASchedule.NONE and hit.endemic is False
+
+
+def test_unverified_status_is_carried_to_the_hit(tmp_path, fixture_data_dir):
+    (tmp_path / "taxa.csv").write_text(
+        "scientific_name,common_name,group,lineage,markers,wpa_schedule,iucn,endemic_region,bioindicator,status_verified\n"
+        "Platanista gangetica,Ganges River Dolphin,mammal,"
+        "Animalia|Chordata|Mammalia|Artiodactyla|Platanistidae|Platanista|Platanista gangetica,12S,I,EN,,none,no\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "indotaxa.fasta").write_bytes((fixture_data_dir / "indotaxa.fasta").read_bytes())
+    db = load_reference(tmp_path)
+    hit = annotate_centroid(PLATANISTA, db)
+    assert hit.taxon == "Platanista gangetica" and hit.rank == "species"
+    assert hit.status_verified is False
+
+
+def test_mifish_fallback_uses_12s_record_spanning_the_region():
+    import random
+
+    from pipeline.reference import MIFISH_F, MIFISH_R, _revcomp
+    from app.schemas import ReferenceTaxon
+
+    rng = random.Random(5)
+    insert = "".join(rng.choice("ACGT") for _ in range(170))
+    full_12s = "ACGTTGCA" * 10 + MIFISH_F + insert + _revcomp(MIFISH_R) + "TTGACCAG" * 10
+    db = _db_with(("ACC1", "Gavialis gangeticus", "12S", full_12s))
+    db.taxa["Gavialis gangeticus"] = ReferenceTaxon(
+        scientific_name="Gavialis gangeticus", group="reptile", markers=["12S"], wpa_schedule=WPASchedule.I, iucn=IUCNStatus.CR
+    )
+
+    assert "Gavialis gangeticus" not in db.undetectable("MiFish")
+    hit = annotate_centroid(insert, db, marker="MiFish")
+    assert hit.taxon == "Gavialis gangeticus" and hit.rank == "species"
+    assert hit.reference_id == "ACC1_MiFishQ"
+    # Without the fallback record the taxon stays undetectable for a non-spanning 12S record.
+    short = _db_with(("ACC2", "Gavialis gangeticus", "12S", "ACGTTGCA" * 20))
+    short.taxa.update(db.taxa)
+    assert short.undetectable("MiFish") == ["Gavialis gangeticus"]

@@ -29,13 +29,11 @@ def simpson(abundances: list[int]) -> float:
 
 
 def chao1(abundances: list[int]) -> float:
-    """Chao1 richness with the bias-corrected form when no doubletons exist."""
+    """Bias-corrected Chao1: S_obs + F1(F1-1) / (2(F2+1)). Valid for any F2, including 0."""
     observed = len(abundances)
     singletons = sum(1 for count in abundances if count == 1)
     doubletons = sum(1 for count in abundances if count == 2)
-    if doubletons > 0:
-        return observed + (singletons**2) / (2 * doubletons)
-    return observed + singletons * (singletons - 1) / 2
+    return observed + singletons * (singletons - 1) / (2 * (doubletons + 1))
 
 
 def pielou(abundances: list[int], shannon_value: float) -> float | None:
